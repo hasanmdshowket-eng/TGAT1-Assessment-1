@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Collocations Quiz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f7f6;
+        }
+        .view-content {
+            display: none;
+        }
+        .view-content.active {
+            display: block;
+        }
+        .tab-button {
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            color: #4B5563; /* gray-600 */
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .tab-button:hover {
+            background-color: #F3F4F6; /* gray-100 */
+            color: #1F2937; /* gray-800 */
+        }
+        .tab-button.active {
+            color: #3B82F6; /* blue-500 */
+            border-bottom-color: #3B82F6; /* blue-500 */
+        }
+        
+        /* Custom radio button styling */
+        .custom-radio {
+            appearance: none;
+            width: 1.25rem;
+            height: 1.25rem;
+            border: 2px solid #D1D5DB; /* gray-300 */
+            border-radius: 50%;
+            margin-right: 0.75rem;
+            transition: all 0.2s ease;
+            position: relative;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .custom-radio:checked {
+            border-color: #3B82F6; /* blue-500 */
+            background-color: #3B82F6; /* blue-500 */
+        }
+        .custom-radio:checked::after {
+            content: '';
+            width: 0.5rem;
+            height: 0.5rem;
+            border-radius: 50%;
+            background-color: white;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid #E5E7EB; /* gray-200 */
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .option-label:hover {
+            background-color: #F9FAFB; /* gray-50 */
+            border-color: #D1D5DB; /* gray-300 */
+        }
+        .option-label.selected {
+            border-color: #3B82F6; /* blue-500 */
+            background-color: #EFF6FF; /* blue-50 */
+        }
+
+        /* Report card styling */
+        .report-card.correct {
+            border-left: 5px solid #10B981; /* green-500 */
+            background-color: #F0FDF4; /* green-50 */
+        }
+        .report-card.incorrect {
+            border-left: 5px solid #EF4444; /* red-500 */
+            background-color: #FEF2F2; /* red-50 */
+        }
+        .report-answer.correct {
+            color: #059669; /* green-600 */
+            font-weight: 600;
+        }
+        .report-answer.incorrect {
+            color: #DC2626; /* red-600 */
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <main class="container mx-auto max-w-5xl p-4 md:p-8">
+        
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-900 mb-2">Advanced English Collocations Test</h1>
+            <p class="text-lg text-gray-600">Test your mastery of academic and linguistic precision.</p>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="bg-white rounded-lg shadow-md mb-8 sticky top-0 z-10">
+            <div class="flex flex-wrap justify-center border-b border-gray-200">
+                <button id="tab-welcome" class="tab-button" onclick="showView('welcome')">Welcome</button>
+                <button id="tab-mcq" class="tab-button" onclick="showView('mcq')">MCQ Test (35)</button>
+                <button id="tab-open-ended" class="tab-button" onclick="showView('open-ended')">Open-Ended Test (15)</button>
+                <button id="tab-report" class="tab-button" onclick="showView('report')">View Report</button>
+            </div>
+        </nav>
+
+        <!-- === VIEW: Welcome === -->
+        <div id="view-welcome" class="view-content bg-white p-8 rounded-lg shadow-lg">
+            <h2 class="text-3xl font-semibold mb-4 text-blue-600">Welcome to the Test Center</h2>
+            <p class="text-lg text-gray-700 mb-6">
+                This application is designed to test advanced knowledge of English collocations, usage, and academic strategies.
+                It is divided into two sections:
+            </p>
+            <ul class="list-disc list-inside space-y-3 text-gray-600 mb-8">
+                <li><strong class="text-gray-800">Multiple Choice Questions (MCQ):</strong> 35 questions to test your recall and comprehension. This section is auto-graded.</li>
+                <li><strong class="text-gray-800">Open-Ended Questions:</strong> 15 questions requiring precise, short answers. This section provides model answers for self-assessment.</li>
+            </ul>
+            <p class="text-lg text-gray-700">
+                Select a test from the tabs above to begin. Your results will be compiled in the <strong class="text-blue-600">"View Report"</strong> tab after you submit each section. Good luck!
+            </p>
+        </div>
+
+        <!-- === VIEW: MCQ Test === -->
+        <div id="view-mcq" class="view-content">
+            <h2 class="text-3xl font-semibold mb-6">Set 1: Multiple Choice Questions</h2>
+            <form id="mcq-form">
+                <div id="mcq-questions-container" class="space-y-6">
+                    <!-- Questions will be dynamically injected here -->
+                </div>
+                <button type
+="button" onclick="gradeMCQs()" class="w-full mt-8 bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-6 rounded-lg shadow-lg transition duration-300 ease-in-out text-xl">
+                    Submit & Grade MCQs
+                </button>
+            </form>
+        </div>
+
+        <!-- === VIEW: Open-Ended Test === -->
+        <div id="view-open-ended" class="view-content">
+            <h2 class="text-3xl font-semibold mb-6">Set 2: Open-Ended Questions</h2>
+            <form id="open-ended-form" class="space-y-6">
+                <div id="open-ended-questions-container">
+                    <!-- Questions will be dynamically injected here -->
+                </div>
+                <button type="button" onclick="submitOpenEnded()" class="w-full mt-8 bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-6 rounded-lg shadow-lg transition duration-300 ease-in-out text-xl">
+                    Submit & View Model Answers
+                </button>
+            </form>
+        </div>
+
+        <!-- === VIEW: Report === -->
+        <div id="view-report" class="view-content space-y-8">
+            <h2 class="text-3xl font-semibold mb-6">Detailed Performance Report</h2>
+            
+            <!-- Summary Card -->
+            <div id="report-summary-container" class="bg-white p-6 rounded-lg shadow-md">
+                <!-- Summary will be injected here -->
+            </div>
+            
+            <!-- MCQ Report -->
+            <div id="mcq-report-wrapper">
+                <h3 class="text-2xl font-semibold mb-4 text-gray-800">MCQ Report</h3>
+                <div id="mcq-report-container" class="space-y-6">
+                    <!-- MCQ report details will be injected here -->
+                </div>
+            </div>
+
+            <!-- Open-Ended Report -->
+            <div id="open-ended-report-wrapper">
+                <h3 class="text-2xl font-semibold mb-4 text-gray-800">Open-Ended Self-Assessment</h3>
+                <div class="bg-blue-50 border-l-4 border-blue-400 text-blue-700 p-4 rounded-md mb-6" role="alert">
+                    <p class="font-bold">Self-Assessment Required</p>
+                    <p>This section is not auto-graded. Please compare your answer carefully with the model answer and explanation provided for each question.</p>
+                </div>
+                <div id="open-ended-report-container" class="space-y-6">
+                    <!-- Open-ended report details will be injected here -->
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // --- QUIZ DATA ---
+        const quizData = {
+            mcqs: [
+                {
+                    id: 1,
+                    question: "Which statement accurately describes the distinction between a collocation (e.g., *heavy traffic*) and a fixed expression (e.g., *on the other hand*) in English usage?",
+                    options: [
+                        "Collocations involve words whose meaning changes completely when paired, while fixed expressions do not.",
+                        "Collocations refer to words that regularly occur together without strict formation rules, whereas fixed expressions are standard ways of conveying a specific concept.",
+                        "Collocations are always verb-based, and fixed expressions are always prepositional.",
+                        "Fixed expressions always have a figurative meaning, whereas collocations are always literal."
+                    ],
+                    correctAnswer: "B",
+                    explanation: "Collocations (e.g., *heavy traffic*) are word pairings that sound natural but follow no rules, while fixed expressions (e.g., *on the other hand*) are standard ways of conveying an idea in certain situations."
+                },
+                {
+                    id: 2,
+                    question: "The Academic Collocations List (ACL), a foundational resource for English for Academic Purposes (EAP), was originally compiled by which pair of researchers?",
+                    options: [
+                        "D.W. Johnson and R.T. Johnson.",
+                        "Kirsten Ackermann and Yu-Hua Chen.",
+                        "Supaporn Kulsitthiboon and Nattama Pongpairoj.",
+                        "Sheldon Smith and Charles Cornelius."
+                    ],
+                    correctAnswer: "B",
+                    explanation: "The Academic Collocations List (ACL) was created by Kirsten Ackermann and Yu-Hua Chen."
+                },
+                {
+                    id: 3,
+                    question: "For achieving a high Lexical Resource score (Band 7 or higher) in academic English proficiency tests, correct and varied use of collocations primarily contributes to which specific assessment category?",
+                    options: [
+                        "Grammatical Range and Accuracy.",
+                        "Coherence and Cohesion.",
+                        "Lexical Resource.",
+                        "Task Achievement."
+                    ],
+                    correctAnswer: "C",
+                    explanation: "Accurate use of a wide range of collocations enhances the Lexical Resource score, which is key for higher bands."
+                },
+                {
+                    id: 4,
+                    question: "When non-native speakers, whose first language lacks prepositions, use adjective + preposition collocations (like *upset* or *disappointed*), which error related to the preposition is frequently observed?",
+                    options: [
+                        "The mandatory insertion of the article 'the' before the adjective.",
+                        "The incorrect choice of the preposition, specifically the use of “in”.",
+                        "The replacement of the adjective with its adverbial form.",
+                        "The omission of the preceding verb auxiliary."
+                    ],
+                    correctAnswer: "B",
+                    explanation: "L1 Thai learners showed specific deviations, often judging the preposition “in” as acceptable for adjectives like *upset* and *disappointed* due to L1 transfer."
+                },
+                {
+                    id: 5,
+                    question: "Which academic collocation is recommended as a professional upgrade for the basic phrase ‘very important’ in formal written English?",
+                    options: [
+                        "Widely discussed.",
+                        "Crucial factor.",
+                        "Deeply concerned.",
+                        "Substantial amount."
+                    ],
+                    correctAnswer: "B",
+                    explanation: "*Crucial factor* (or *key factor/role*) is given as an advanced replacement for basic phrases like *very important*."
+                },
+                {
+                    id: 6,
+                    question: "In corpus linguistics, a \"corpus\" is fundamentally defined by which set of criteria?",
+                    options: [
+                        "A non-representative collection of spoken texts gathered for vocabulary memorization.",
+                        "A static collection of high-frequency academic vocabulary compiled exclusively by native speakers.",
+                        "A collection of authentic language (written or spoken) compiled for a particular purpose, meeting criteria of authenticity, representation, and explicit text-selection.",
+                        "A set of texts pre-edited by teachers specifically for simplified grammatical instruction."
+                    ],
+                    correctAnswer: "C",
+                    explanation: "A corpus is defined by its authenticity, representation, and explicit text-selection criteria."
+                },
+                {
+                    id: 7,
+                    question: "In the categorization of Adjective + Preposition combinations, what defines a Group 1 collocation?",
+                    options: [
+                        "The combination of adjective + preposition collocations whose meaning will not change regardless of the different prepositional collocate.",
+                        "The combination whose meanings vary significantly according to the prepositional collocates.",
+                        "The collocation must have fewer than 100 concordance lines on the Corpus of Contemporary American English (COCA).",
+                        "The collocation is restricted to only one possible preposition."
+                    ],
+                    correctAnswer: "A",
+                    explanation: "Group 1 collocations are defined as those whose meaning remains constant regardless of which acceptable prepositional collocate is used (e.g., *annoyed at/by*)."
+                },
+                {
+                    id: 8,
+                    question: "Which of the following Verb + Noun pairings demonstrates correct and natural academic English usage?",
+                    options: [
+                        "Take a problem.",
+                        "Make a theory.",
+                        "Acquire knowledge.",
+                        "Reach an inquiry."
+                    ],
+                    correctAnswer: "C",
+                    explanation: "*Acquire knowledge* is a standard Verb + Noun academic collocation. *Conduct research* replaces the incorrect *make/do research*."
+                },
+                {
+                    id: 9,
+                    question: "Which strategy regarding vocabulary use is explicitly advised against for advanced English proficiency test takers?",
+                    options: [
+                        "Using synonyms to avoid lexical repetition.",
+                        "Using the simplest verb form of a word instead of its potentially more complex noun or adjective form.",
+                        "Ensuring the tone is formal in both writing and speaking sections.",
+                        "Being mindful that synonyms may require different collocations (e.g., *help* vs. *assist*)."
+                    ],
+                    correctAnswer: "B",
+                    explanation: "It is advised that using the more complex noun or adjective form, where appropriate, can be more beneficial for achieving a higher band score for Lexical Resource."
+                },
+                {
+                    id: 10,
+                    question: "Which statement about the cognitive steps in Data Driven Learning (DDL)—Identify, Classify, Generalize—is linguistically inaccurate?",
+                    options: [
+                        "DDL is inherently associated with inductive learning.",
+                        "\"Classification\" involves deciding which category of patterns a particular language form represents.",
+                        "\"Generalization\" involves the establishment of patterns and rule formulation based on the data by the learner.",
+                        "\"Identification\" refers to observing the concordance lines to find irrelevant examples."
+                    ],
+                    correctAnswer: "D",
+                    explanation: "The final DDL step, \"generalization,\" involves the learner establishing patterns and rule formulation. \"Identification\" is about identifying the language problems to investigate."
+                },
+                {
+                    id: 11,
+                    question: "Considering the headword *access*, which listed collocation signifies the action of **giving** permission or means of entry, rather than receiving it?",
+                    options: [
+                        "Electronic access.",
+                        "Gain access (to).",
+                        "Provide access (to).",
+                        "Have access (to)."
+                    ],
+                    correctAnswer: "C",
+                    explanation: "*Provide access (to)* implies giving it, whereas *gain*, *have*, and *electronic* describe reception or type."
+                },
+                {
+                    id: 12,
+                    question: "When consulting a typical academic collocations list for the headword *analyse*, which structural pattern is typically **not** present in the core entries?",
+                    options: [
+                        "Adjective + Noun (*detailed analysis*).",
+                        "Verb + Noun (*conduct an analysis*).",
+                        "Adverb + Verb.",
+                        "Noun + Noun (*statistical analysis*)."
+                    ],
+                    correctAnswer: "C",
+                    explanation: "The ACL entries for *analyse* list Adjective + Noun (e.g., *detailed analysis*) and Verb + Noun (e.g., *conduct an analysis*), and Noun + Noun (e.g., *statistical analysis*), but not an Adverb + Verb pattern."
+                },
+                {
+                    id: 13,
+                    question: "When transforming a sentence from the verb form (*influenced me greatly*) to the corresponding noun form (*had a great influence on me*), which required structural change is observed?",
+                    options: [
+                        "The simple verb is replaced by the verb *to be* plus a new adjective.",
+                        "The adverb (*greatly*) is replaced by an adjective (*great*), and a new verb (*had*) is introduced.",
+                        "The noun form must always be preceded by the article 'the'.",
+                        "The original adverb is retained to modify the new noun."
+                    ],
+                    correctAnswer: "B",
+                    explanation: "The switch requires replacing the simple verb with a different verb (*had*), changing the adverb (*greatly*) to an adjective (*great*), and introducing the preposition (*on*)."
+                },
+                {
+                    id: 14,
+                    question: "Advanced learners should be cautious about using overly complex or numerous collocations in which specific scenario?",
+                    options: [
+                        "When aiming for a band score of 9 in Writing Task 2.",
+                        "When the usage of the collocations makes the sentence sound unnatural or forced.",
+                        "When describing the results of a quantitative study.",
+                        "When they use fewer than five collocations in a Task 2 essay."
+                    ],
+                    correctAnswer: "B",
+                    explanation: "Overloading sentences with too many collocations can make the language sound unnatural, which affects clarity and coherence."
+                },
+                {
+                    id: 15,
+                    question: "In studies comparing individual corpus consultation with cooperative consultation, which factor was found to be the most influential in the acquisition of target collocations for the collaborative group?",
+                    options: [
+                        "Task familiarity (9%).",
+                        "Frequency of concordance lines (16%).",
+                        "Meaning of words (11%).",
+                        "Group discussion (49%)."
+                    ],
+                    correctAnswer: "D",
+                    explanation: "Verbal reports indicated that group discussion was the factor most influencing acquisition, accounting for 49% of the identified factors."
+                },
+                {
+                    id: 16,
+                    question: "Under the headword *act*, which collocation specifically refers to participation in a joint or group activity?",
+                    options: [
+                        "Sexual act.",
+                        "Active role.",
+                        "Legal action.",
+                        "Collective action."
+                    ],
+                    correctAnswer: "D",
+                    explanation: "*Collective action* is listed under the headword *act* and specifically refers to a joint activity."
+                },
+                {
+                    id: 17,
+                    question: "The academic collocation *Make an assessment* fits which standard grammatical pattern?",
+                    options: [
+                        "Adverb + Adjective.",
+                        "Verb + Noun.",
+                        "Noun + Preposition.",
+                        "Noun + Noun."
+                    ],
+                    correctAnswer: "B",
+                    explanation: "*Make an assessment* follows the standard Verb + Noun pattern."
+                },
+                {
+                    id: 18,
+                    question: "A high-scoring candidate aiming for lexical diversity might replace the common phrase *take a test* with *sit a test*. Why is this advised?",
+                    options: [
+                        "Take a test* is always informal and must be replaced in academic contexts.",
+                        "Sit a test* is the less common, yet equally valid, interchangeable option that helps diversify language usage.",
+                        "Both phrases are functionally identical, but *sit a test* is preferred by most test examiners globally.",
+                        "Take a test* is reserved exclusively for pre-tests, and *sit a test* is used for final exams."
+                    ],
+                    correctAnswer: "B",
+                    explanation: "Using less common but interchangeable options like *sit a test* helps diversify language usage, which improves the Lexical Resource score."
+                },
+                {
+                    id: 19,
+                    question: "Collocations such as *clear of*, *free to*, *frightened of*, and *wrong with* belong to a specific group defined by what characteristic?",
+                    options: [
+                        "They are adjectives with restricted prepositions, simplifying acquisition.",
+                        "They are adjectives whose meanings remain constant regardless of the preposition.",
+                        "They are classified as Group 2 collocations, where the meaning of the adjective changes according to the prepositional collocate.",
+                        "They are only appropriate for informal conversation, not academic writing."
+                    ],
+                    correctAnswer: "C",
+                    explanation: "Group 2 collocations are defined by the fact that the meaning of the adjective changes depending on the prepositional collocate."
+                },
+                {
+                    id: 20,
+                    question: "Which phrase represents the most academically appropriate upgrade for the informal collocation: \"The research team *did a study* on the local economy\"?",
+                    options: [
+                        "The research team *made a study* on the local economy.",
+                        "The research team *gave a study* on the local economy.",
+                        "The research team *conducted a study* on the local economy.",
+                        "The research team *completed a study* on the local economy."
+                    ],
+                    correctAnswer: "C",
+                    explanation: "*Conduct a study/research* or *perform a study/task* are the required academic V+N forms."
+                },
+                {
+                    id: 21,
+                    question: "Assigning distinct, rotating roles (like facilitator and recorder) during collaborative academic tasks primarily ensures the reinforcement of which core principle of cooperative learning?",
+                    options: [
+                        "Promotive interaction.",
+                        "Positive interdependence.",
+                        "Individual accountability.",
+                        "Group processing."
+                    ],
+                    correctAnswer: "C",
+                    explanation: "Assigning roles ensures that each member takes responsibility for their part, reinforcing the principle of Individual Accountability."
+                },
+                {
+                    id: 22,
+                    question: "Which of the following expressions is classified as an **Idiom**, based on the criterion that its meaning cannot be reliably determined from the sum of its individual words?",
+                    options: [
+                        "Take a risk.",
+                        "On the other hand.",
+                        "A blazing row.",
+                        "A chip off the old block."
+                    ],
+                    correctAnswer: "D",
+                    explanation: "An idiom’s meaning, like *A chip off the old block* (a child similar to a parent), cannot be deduced from its component words. *Take a risk* is a collocation, and *On the other hand* is a fixed expression."
+                },
+                {
+                    id: 23,
+                    question: "In studies comparing traditional corpus consultation (TCC) to cooperative methods, TCC often shows significant improvement only in production tasks (GFT) but not perception tasks (GJT). What does this suggest about TCC’s primary effect?",
+                    options: [
+                        "TCC mainly enhances theoretical understanding but not practical usage.",
+                        "TCC successfully improves collocational production but fails to raise collocational perception.",
+                        "TCC is only useful for learners with a high B2 proficiency level or above.",
+                        "TCC is more affected by technological problems than cooperative methods."
+                    ],
+                    correctAnswer: "B",
+                    explanation: "The control group only improved significantly in the GFT (production) but not the GJT (perception), suggesting TCC improves production but not awareness/perception."
+                },
+                {
+                    id: 24,
+                    question: "To express a rapid or substantial rate of change in an academic report, which Adverb + Verb phrase is often used?",
+                    options: [
+                        "Contribute significantly.",
+                        "Affect directly.",
+                        "Change dramatically.",
+                        "Clearly understand."
+                    ],
+                    correctAnswer: "C",
+                    explanation: "*Change dramatically* (Verb + Adverb) or *dramatic change* (Adjective + Noun) are the listed forms for describing rapid change."
+                },
+                {
+                    id: 25,
+                    question: "From the list of collocations associated with the headword *access*, which pair most specifically describes modern, digitally-based availability?",
+                    options: [
+                        "Direct access* and *easy access*.",
+                        "Limited access* and *ready access*.",
+                        "Electronic access* and *online access*.",
+                        "Public access* and *free access*."
+                    ],
+                    correctAnswer: "C",
+                    explanation: "*Electronic access* and *online access* specifically refer to digital availability, as opposed to general limitations or proximity."
+                },
+                {
+                    id: 26,
+                    question: "The common Lexical Resource error known as \"Misusing Collocations in Context\" is best avoided by adhering to which strategy?",
+                    options: [
+                        "Utilizing only Verb + Noun patterns, as they are the easiest to verify.",
+                        "Ensuring that the specific collocation is suitable for the subject matter and context.",
+                        "Limiting the total number of collocations used in an essay to exactly five.",
+                        "Always choosing a highly complex synonym to replace a basic word."
+                    ],
+                    correctAnswer: "B",
+                    explanation: "Misusing collocations in context occurs when the pairing is accurate but inappropriate for the subject (e.g., *reap the benefits* of unemployment reduction)."
+                },
+                {
+                    id: 27,
+                    question: "Based on verbal reports from advanced learners using cooperative consultation, what percentage combination of factors was reported to have relatively **impeded** the learning process?",
+                    options: [
+                        "Meaning of words (11%) + Task unfamiliarity (15%) = 26%.",
+                        "Group discussion (49%) + Task familiarity (9%) = 58%.",
+                        "Frequency of concordance lines (16%) + Meaning of words (11%) = 27%.",
+                        "Task unfamiliarity (15%) + Frequency of concordance lines (16%) = 31%."
+                    ],
+                    correctAnswer: "A",
+                    explanation: "The two factors that relatively impeded the process were task unfamiliarity (15%) and the meanings of words (11%), totaling 26%."
+                },
+                {
+                    id: 28,
+                    question: "Which collocation associated with the headword *change* describes an entity or concept in a state of continuous transformation?",
+                    options: [
+                        "Structural change.",
+                        "Technological change.",
+                        "Changing world.",
+                        "Remain unchanged."
+                    ],
+                    correctAnswer: "C",
+                    explanation: "*Changing world*, *changing attitudes*, and *ever changing* all imply continuous transformation or dynamic nature."
+                },
+                {
+                    id: 29,
+                    question: "The cooperative learning principle of **Positive Interdependence** means that team members must succeed under what condition?",
+                    options: [
+                        "The group relies on the facilitator to provide all the correct answers.",
+                        "One member’s success is not possible unless the other members also succeed.",
+                        "Each learner is only accountable for their own individual mastery of the material.",
+                        "The team must rely on the teacher to resolve conflicts."
+                    ],
+                    correctAnswer: "B",
+                    explanation: "Positive interdependence means that team members rely on each other, and mutual success is required for individual success."
+                },
+                {
+                    id: 30,
+                    question: "If *academic writing* is a common collocation, which other V+N collocation in the ACL pertains directly to the communication of meaning?",
+                    options: [
+                        "Develop a theory.",
+                        "Convey meaning.",
+                        "Apply equally.",
+                        "Acquire knowledge."
+                    ],
+                    correctAnswer: "B",
+                    explanation: "*Convey meaning* is a Verb + Noun collocation related to communication, similar to *academic writing* (N + N)."
+                },
+                {
+                    id: 31,
+                    question: "Which adjective is **NOT** listed as a modifier for the noun *impact* in the Academic Collocations List (ACL)?",
+                    options: [
+                        "Emotional impact.",
+                        "Profound impact.",
+                        "Great impact.",
+                        "Financial impact."
+                    ],
+                    correctAnswer: "D",
+                    explanation: "The ACL lists *emotional*, *profound*, *great*, *significant*, etc., but *financial impact* is not listed under the headword *impact*."
+                },
+                {
+                    id: 32,
+                    question: "Why was the B1 proficiency level identified as the expected academic baseline for the first-year university undergraduates participating in L2 collocation acquisition research?",
+                    options: [
+                        "B1 is the minimum threshold for interpreting concordance lines effectively.",
+                        "B1 represents the level of competency participants were supposed to have reached upon completing their secondary-level education.",
+                        "B1 is the entry-level requirement for all English language university programs.",
+                        "At B1, learners show the ability to understand complex, abstract topics."
+                    ],
+                    correctAnswer: "B",
+                    explanation: "The target adjectives ranged from A1 to B2 because the students were expected to have reached B1 competency upon completing secondary education."
+                },
+                {
+                    id: 33,
+                    question: "Which of these Verb + Preposition collocations is specifically required for effectively explaining causal relationships and dependencies in academic essays?",
+                    options: [
+                        "Interested in.",
+                        "Cope with.",
+                        "Pay attention.",
+                        "Be bored with."
+                    ],
+                    correctAnswer: "B",
+                    explanation: "*Depend on*, *rely upon*, *lead to*, *result in*, and *cope with* are listed as essential Verb + Preposition collocations for explaining relationships and dependencies."
+                },
+                {
+                    id: 34,
+                    question: "For the Group 1 Adjective + Preposition collocation *furious*, which preposition is statistically the **most frequent** collocational prepositions according to corpus data?",
+                    options: [
+                        "with.",
+                        "at.",
+                        "by.",
+                        "over."
+                    ],
+                    correctAnswer: "B",
+                    explanation: "For *furious* (G1), corpus data shows *furious at* has 383 lines, which is significantly more than *furious over* (61 lines)."
+                },
+                {
+                    id: 35,
+                    question: "Which example represents a key Preposition + Noun collocation used for structuring arguments and ensuring cohesive flow in academic writing?",
+                    options: [
+                        "High frequency.",
+                        "Annual rate.",
+                        "At risk.",
+                        "Major shift."
+                    ],
+                    correctAnswer: "C",
+                    explanation: "*At risk*, *in conclusion*, and *on purpose* are provided examples of Preposition + Noun collocations essential for structuring arguments."
+                }
+            ],
+            openEnded: [
+                {
+                    id: 1,
+                    question: "What is the primary purpose of the Academic Collocations List (ACL) for EAP learners?",
+                    correctAnswer: "To provide a list of common and essential collocations used in academic writing and speaking, helping learners improve their lexical resource and fluency.",
+                    explanation: "The ACL, compiled by Ackermann and Chen, identifies high-frequency collocations to help students sound more natural and precise in academic contexts."
+                },
+                {
+                    id: 2,
+                    question: "Provide one example of a vague expression and the more precise academic collocation that should replace it.",
+                    correctAnswer: "\"a lot of\" (replace with \"a substantial amount\") or \"good effect\" (replace with \"a significant impact\").",
+                    explanation: "Vague words like \"a lot of\" or \"good\" lack the precision required for academic writing and should be replaced with strong collocations."
+                },
+                {
+                    id: 3,
+                    question: "Provide the common Verb + Noun academic collocation that means \"to do a study.\"",
+                    correctAnswer: "Conduct a study (or conduct research).",
+                    explanation: "*Conduct a study* or *conduct research* are the standard, professional collocations used in academic contexts instead of *do/make a study*."
+                },
+                {
+                    id: 4,
+                    question: "Under which single headword would you likely find collocations for *analysis*, *analytical*, and *analyse* in the ACL?",
+                    correctAnswer: "analyse (or analyze)",
+                    explanation: "The ACL groups collocations under a base headword. *Analyse* would typically be the headword for its derivatives *analysis* and *analytical*."
+                },
+                {
+                    id: 5,
+                    question: "In corpus linguistics, what is a \"concordance line\" and what does it show a learner?",
+                    correctAnswer: "A concordance line displays every instance of a search word in its immediate context. It shows authentic examples of how a word is used, including its common collocates.",
+                    explanation: "Concordance lines are the primary tool in Data-Driven Learning (DDL), allowing learners to discover patterns and rules from real language data."
+                },
+                {
+                    id: 6,
+                    question: "What is the fundamental difference between an idiom (e.g., *kick the bucket*) and a strong collocation (e.g., *blazing row*)?",
+                    correctAnswer: "An idiom's meaning is non-compositional (cannot be guessed from its parts), while a strong collocation's meaning is usually understandable, even if one word is used figuratively.",
+                    explanation: "You cannot understand *kick the bucket* by knowing \"kick\" and \"bucket,\" but you can understand *blazing row* as a \"very angry argument.\""
+                },
+                {
+                    id: 7,
+                    question: "Name the two types of tasks used in language testing to specifically measure collocational *perception* and collocational *production*.",
+                    correctAnswer: "Grammaticality Judgment Task (GJT) and Gap Filling Task (GFT).",
+                    explanation: "The GJT measures collocational *perception* (judging correctness), and the GFT measures collocational *production* (filling the blank)."
+                },
+                {
+                    id: 8,
+                    question: "Transform the verb-based phrase \"The results *changed dramatically*\" into a noun-based phrase using the headword *change*.",
+                    correctAnswer: "\"There was a *dramatic change* in the results.\" (or \"The results showed a *dramatic change*.\")",
+                    explanation: "This transformation (Adverb + Verb -> Adjective + Noun) is a common way to add lexical variety and formality to academic writing."
+                },
+                {
+                    id: 9,
+                    question: "What does it mean to \"misuse a collocation in context,\" even if the collocation is grammatically correct?",
+                    correctAnswer: "It means using a collocation in an inappropriate subject, register, or context (e.g., using a vivid, informal collocation in a dry, formal scientific report).",
+                    explanation: "This error affects the *appropriacy* and *style* of the writing, not just the grammar. For example, 'The policy *reaped the benefits* of unemployment' might sound unnatural."
+                },
+                {
+                    id: 10,
+                    question: "What is the key difference between a Group 1 (e.g., *furious at*) and a Group 2 (e.g., *clear of*) adjective + preposition collocation?",
+                    correctAnswer: "In Group 1, the adjective's meaning stays the same regardless of the preposition (e.g., *furious at/with*). In Group 2, the adjective's meaning *changes* depending on the preposition.",
+                    explanation: "This distinction is crucial, as *furious at* and *furious with* are similar, but *clear of* (not obstructed) and *clear about* (not confused) are very different."
+                },
+                {
+                    id: 11,
+                    question: "List two distinct Verb + Noun collocations that are categorized under the headword *achieve* in the Academic Collocations List (ACL).",
+                    correctAnswer: "Achieve (a) goal, achieve (an) objective, or achieve (an) outcome.",
+                    explanation: "All three V+N collocations are listed under the headword *achieve* and are common in academic and professional settings."
+                },
+                {
+                    id: 12,
+                    question: "What specific grammatical collocational pattern is known to be highly problematic for L1 Thai learners due to L1 interference?",
+                    correctAnswer: "Adjective + preposition collocations.",
+                    explanation: "This grammatical pattern was the specific focus of a study, as L1 Thai (which lacks prepositions) causes learners to struggle with correct preposition choice."
+                },
+                {
+                    id: 13,
+                    question: "To maintain a professional academic tone, what precise Verb + Noun collocation should replace the common error *make research*?",
+                    correctAnswer: "Conduct research.",
+                    explanation: "*Conduct research* is the standard, precise academic collocation that should replace the informal *make research* or *do research*."
+                },
+                {
+                    id: 14,
+                    question: "Name one key Preposition + Noun collocation (a type of fixed phrase) used for structuring arguments, aside from *in conclusion*.",
+                    correctAnswer: "*At risk*, *on purpose*, *in general*, or *on the other hand*.",
+                    explanation: "Preposition + Noun collocations like these are fixed expressions that act as \"signposts\" to guide the reader through an argument."
+                },
+                {
+                    id: 15,
+                    question: "To elevate the Lexical Resource score, list two recommended alternatives for the basic collocation *make a decision*.",
+                    correctAnswer: "Reach a decision or Take a stance.",
+                    explanation: "These options are recommended as higher-level substitutions for *make a decision* to elevate the Lexical Resource score."
+                }
+            ]
+        };
+
+        // --- APP STATE ---
+        let appState = {
+            currentView: 'welcome',
+            userAnswers: {
+                mcqs: {},
+                openEnded: {}
+            },
+            scores: {
+                mcqScore: 0,
+                mcqSubmitted: false,
+                openEndedSubmitted: false
+            }
+        };
+
+        // --- DOM ELEMENTS ---
+        const views = document.querySelectorAll('.view-content');
+        const tabs = document.querySelectorAll('.tab-button');
+        const mcqQuestionsContainer = document.getElementById('mcq-questions-container');
+        const openEndedQuestionsContainer = document.getElementById('open-ended-questions-container');
+        const mcqReportContainer = document.getElementById('mcq-report-container');
+        const openEndedReportContainer = document.getElementById('open-ended-report-container');
+        const reportSummaryContainer = document.getElementById('report-summary-container');
+        const mcqReportWrapper = document.getElementById('mcq-report-wrapper');
+        const openEndedReportWrapper = document.getElementById('open-ended-report-wrapper');
+
+
+        // --- VIEW NAVIGATION ---
+        function showView(viewId) {
+            appState.currentView = viewId;
+            
+            views.forEach(view => {
+                if (view.id === `view-${viewId}`) {
+                    view.classList.add('active');
+                } else {
+                    view.classList.remove('active');
+                }
+            });
+
+            tabs.forEach(tab => {
+                if (tab.id === `tab-${viewId}`) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+
+            // Update report view on-the-fly
+            if (viewId === 'report') {
+                updateReportView();
+            }
+        }
+
+        // --- QUESTION RENDERING ---
+        function renderMCQQuestions() {
+            let html = '';
+            quizData.mcqs.forEach((q, index) => {
+                const optionsHtml = q.options.map((option, i) => {
+                    const optionLetter = ['A', 'B', 'C', 'D'][i];
+                    return `
+                        <label for="mcq-${q.id}-${optionLetter}" class="option-label" onclick="selectOption(this)">
+                            <input type="radio" id="mcq-${q.id}-${optionLetter}" name="mcq-${q.id}" value="${optionLetter}" class="custom-radio">
+                            <span>${option}</span>
+                        </label>
+                    `;
+                }).join('');
+
+                html += `
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <p class="font-semibold text-lg mb-4">Q${q.id}. ${q.question}</p>
+                        <div class="space-y-3">
+                            ${optionsHtml}
+                        </div>
+                    </div>
+                `;
+            });
+            mcqQuestionsContainer.innerHTML = html;
+        }
+
+        function selectOption(label) {
+            // Remove 'selected' from siblings
+            const parent = label.parentElement;
+            parent.querySelectorAll('.option-label').forEach(lbl => lbl.classList.remove('selected'));
+            // Add 'selected' to clicked one
+            label.classList.add('selected');
+        }
+
+        function renderOpenEndedQuestions() {
+            let html = '';
+            quizData.openEnded.forEach(q => {
+                html += `
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <label for="open-${q.id}" class="block font-semibold text-lg mb-3">Q${q.id}. ${q.question}</label>
+                        <input type="text" id="open-${q.id}" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition" placeholder="Type your answer here...">
+                    </div>
+                `;
+            });
+            openEndedQuestionsContainer.innerHTML = html;
+        }
+
+        // --- GRADING & SUBMISSION ---
+        function gradeMCQs() {
+            let score = 0;
+            appState.userAnswers.mcqs = {}; // Clear previous answers
+
+            quizData.mcqs.forEach(q => {
+                const selected = document.querySelector(`input[name="mcq-${q.id}"]:checked`);
+                let userAnswer = null;
+                
+                if (selected) {
+                    userAnswer = selected.value;
+                    if (userAnswer === q.correctAnswer) {
+                        score++;
+                    }
+                }
+                appState.userAnswers.mcqs[q.id] = userAnswer;
+            });
+
+            appState.scores.mcqScore = score;
+            appState.scores.mcqSubmitted = true;
+            
+            // Show a confirmation
+            alert(`MCQ Section Submitted! You scored ${score} out of ${quizData.mcqs.length}.\n\nCheck the "View Report" tab for a detailed breakdown.`);
+            
+            showView('report');
+        }
+
+        function submitOpenEnded() {
+            appState.userAnswers.openEnded = {}; // Clear previous answers
+
+            quizData.openEnded.forEach(q => {
+                const input = document.getElementById(`open-${q.id}`);
+                appState.userAnswers.openEnded[q.id] = input.value.trim();
+            });
+
+            appState.scores.openEndedSubmitted = true;
+            
+            alert(`Open-Ended Section Submitted!\n\nCheck the "View Report" tab to see the model answers and compare them with your submissions.`);
+
+            showView('report');
+        }
+
+        // --- REPORT GENERATION ---
+        function updateReportView() {
+            updateReportSummary();
+            updateMCQReport();
+            updateOpenEndedReport();
+        }
+
+        function updateReportSummary() {
+            const { mcqSubmitted, mcqScore } = appState.scores;
+            const { openEndedSubmitted } = appState.scores;
+            const mcqTotal = quizData.mcqs.length;
+            let html = '';
+
+            if (!mcqSubmitted && !openEndedSubmitted) {
+                html = '<p class="text-center text-gray-600 text-lg">Please complete a test section to see your report.</p>';
+            } else {
+                html = '<h3 class="text-xl font-semibold mb-4 text-center">Your Score Summary</h3>';
+                if (mcqSubmitted) {
+                    const percentage = ((mcqScore / mcqTotal) * 100).toFixed(1);
+                    html += `
+                        <div class="text-center">
+                            <p class="text-lg text-gray-700">MCQ Score:</p>
+                            <p class="text-5xl font-bold text-blue-600">${mcqScore} / ${mcqTotal}</p>
+                            <p class="text-2xl font-medium text-blue-500">(${percentage}%)</p>
+                        </div>
+                    `;
+                } else {
+                     html += '<p class="text-center text-gray-600">MCQ section not yet submitted.</p>';
+                }
+                
+                if (openEndedSubmitted) {
+                    html += `<p class="text-center text-green-600 mt-4 font-semibold">Open-Ended section submitted for self-assessment.</p>`;
+                } else {
+                    html += `<p class="text-center text-gray-600 mt-4">Open-Ended section not yet submitted.</p>`;
+                }
+            }
+            reportSummaryContainer.innerHTML = html;
+        }
+
+        function updateMCQReport() {
+            if (!appState.scores.mcqSubmitted) {
+                mcqReportWrapper.style.display = 'none';
+                return;
+            }
+
+            mcqReportWrapper.style.display = 'block';
+            let html = '';
+            quizData.mcqs.forEach(q => {
+                const userAnswer = appState.userAnswers.mcqs[q.id];
+                const isCorrect = userAnswer === q.correctAnswer;
+                const cardClass = isCorrect ? 'correct' : 'incorrect';
+                
+                let answerHtml = '';
+                if (isCorrect) {
+                    answerHtml = `<p class="report-answer correct">Your Answer: ${userAnswer} (Correct)</p>`;
+                } else {
+                    answerHtml = `
+                        <p class="report-answer incorrect">Your Answer: ${userAnswer || 'Not Answered'}</p>
+                        <p class="report-answer correct">Correct Answer: ${q.correctAnswer}</p>
+                    `;
+                }
+
+                html += `
+                    <div class="report-card ${cardClass} bg-white p-5 rounded-lg shadow-sm">
+                        <p class="font-semibold text-base mb-3">Q${q.id}. ${q.question}</p>
+                        <div class="space-y-2 text-sm">
+                            ${answerHtml}
+                            <p class="text-gray-600 pt-2 border-t border-gray-200 mt-2"><strong class="text-gray-800">Explanation:</strong> ${q.explanation}</p>
+                        </div>
+                    </div>
+                `;
+            });
+            mcqReportContainer.innerHTML = html;
+        }
+
+        function updateOpenEndedReport() {
+            if (!appState.scores.openEndedSubmitted) {
+                openEndedReportWrapper.style.display = 'none';
+                return;
+            }
+
+            openEndedReportWrapper.style.display = 'block';
+            let html = '';
+            quizData.openEnded.forEach(q => {
+                const userAnswer = appState.userAnswers.openEnded[q.id];
+                
+                html += `
+                    <div class="bg-white p-5 rounded-lg shadow-sm border-l-4 border-gray-300">
+                        <p class="font-semibold text-base mb-3">Q${q.id}. ${q.question}</p>
+                        <div class="space-y-3">
+                            <div>
+                                <p class="font-medium text-gray-800">Your Answer:</p>
+                                <blockquote class="border-l-4 border-gray-200 pl-4 py-2 bg-gray-50 rounded-md text-gray-700 italic">
+                                    ${userAnswer || 'Not Answered'}
+                                </blockquote>
+                            </div>
+                            <div>
+                                <p class="font-medium text-green-700">Model Answer:</p>
+                                <blockquote class="border-l-4 border-green-200 pl-4 py-2 bg-green-50 rounded-md text-green-800">
+                                    ${q.correctAnswer}
+                                </blockquote>
+                            </div>
+                            <p class="text-gray-600 text-sm pt-2 border-t border-gray-200 mt-2"><strong class="text-gray-800">Explanation:</strong> ${q.explanation}</p>
+                        </div>
+                    </div>
+                `;
+            });
+            openEndedReportContainer.innerHTML = html;
+        }
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderMCQQuestions();
+            renderOpenEndedQuestions();
+            showView('welcome'); // Start on the welcome page
+        });
+
+    </script>
+</body>
+</html>
